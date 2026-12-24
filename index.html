@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrono — Modern Digital Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <main class="app-shell">
+    <section class="clock-card" aria-label="Digital Clock">
+      <!-- Top Bar: Status, Date & Format Toggle -->
+      <header class="card-header">
+        <div class="brand-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="brand-label">LIVE TIME</span>
+          <span class="timezone-chip" id="timezoneLabel">Local</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="format-toggle" role="group" aria-label="Time format">
+            <button
+              type="button"
+              id="btn12h"
+              class="format-btn"
+              data-format="12"
+              aria-pressed="true"
+            >
+              12H
+            </button>
+            <button
+              type="button"
+              id="btn24h"
+              class="format-btn"
+              data-format="24"
+              aria-pressed="false"
+            >
+              24H
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="themeDrawerBtn"
+            class="icon-btn"
+            aria-expanded="false"
+            aria-controls="themePanel"
+            title="Customize theme"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span>Theme</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Time Readout -->
+      <div class="time-stage">
+        <div class="time-display" aria-live="off">
+          <div class="digit-group">
+            <span class="digits" id="hours">00</span>
+            <span class="unit-label">HRS</span>
+          </div>
+
+          <span class="colon" id="colon1" aria-hidden="true">:</span>
+
+          <div class="digit-group">
+            <span class="digits" id="minutes">00</span>
+            <span class="unit-label">MIN</span>
+          </div>
+
+          <span class="colon" id="colon2" aria-hidden="true">:</span>
+
+          <div class="digit-group seconds-group">
+            <span class="digits seconds-digits" id="seconds">00</span>
+            <span class="unit-label">SEC</span>
+          </div>
+
+          <div class="period-col" id="periodCol">
+            <span class="period-badge" id="ampm">AM</span>
+          </div>
+        </div>
+
+        <!-- Seconds Progress Track -->
+        <div class="seconds-track" aria-hidden="true">
+          <div class="seconds-fill" id="secondsProgress"></div>
+        </div>
+      </div>
+
+      <!-- Current Date & Secondary Info -->
+      <footer class="date-footer">
+        <div class="date-primary">
+          <span class="weekday-pill" id="weekday">Thursday</span>
+          <time class="full-date" id="fullDate">December 24, 2026</time>
+        </div>
+        <div class="date-meta" id="dateMeta">
+          <span id="dayOfYear">Day 358</span>
+          <span class="meta-sep" aria-hidden="true">&bull;</span>
+          <span id="weekNumber">Week 52</span>
+        </div>
+      </footer>
+
+      <!-- Theme Customization Panel -->
+      <aside class="theme-panel" id="themePanel" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">Theme Customization</h2>
+          <button type="button" id="resetThemeBtn" class="text-btn">Reset</button>
+        </div>
+
+        <div class="panel-section">
+          <span class="section-label">Presets</span>
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="preset-chip" data-theme-preset="midnight">
+              <span class="swatch" style="--sw-bg: #0b1020; --sw-accent: #38bdf8;"></span>
+              <span>Midnight</span>
+            </button>
+            <button type="button" class="preset-chip" data-theme-preset="aurora">
+              <span class="swatch" style="--sw-bg: #071917; --sw-accent: #34d399;"></span>
+              <span>Aurora</span>
+            </button>
+            <button type="button" class="preset-chip" data-theme-preset="amber">
+              <span class="swatch" style="--sw-bg: #18100a; --sw-accent: #fbbf24;"></span>
+              <span>Solar</span>
+            </button>
+            <button type="button" class="preset-chip" data-theme-preset="rose">
+              <span class="swatch" style="--sw-bg: #190b16; --sw-accent: #fb7185;"></span>
+              <span>Rose</span>
+            </button>
+            <button type="button" class="preset-chip" data-theme-preset="cyber">
+              <span class="swatch" style="--sw-bg: #0f0720; --sw-accent: #c084fc;"></span>
+              <span>Cyber</span>
+            </button>
+            <button type="button" class="preset-chip" data-theme-preset="daylight">
+              <span class="swatch" style="--sw-bg: #f4f7fb; --sw-accent: #2563eb;"></span>
+              <span>Daylight</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-controls-grid">
+          <label class="control-item" for="accentPicker">
+            <span class="section-label">Custom Accent</span>
+            <div class="color-picker-wrap">
+              <input type="color" id="accentPicker" value="#38bdf8" />
+              <span class="color-hex" id="accentHex">#38BDF8</span>
+            </div>
+          </label>
+
+          <div class="control-item">
+            <span class="section-label">Typography</span>
+            <div class="segmented-mini" id="fontSelector" role="group" aria-label="Clock font style">
+              <button type="button" class="mini-btn" data-font="modern" aria-pressed="true">Modern</button>
+              <button type="button" class="mini-btn" data-font="mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+
+          <div class="control-item">
+            <span class="section-label">Seconds Pulse</span>
+            <button type="button" class="toggle-pill" id="pulseToggle" aria-pressed="true">
+              <span class="toggle-knob"></span>
+              <span class="toggle-text">On</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
